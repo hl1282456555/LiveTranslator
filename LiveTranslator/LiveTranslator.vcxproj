@@ -120,7 +120,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS;NOMINMAX</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)ThirdParty\sherpa-onnx-v1.12.18-win-x64-shared-no-tts\include;$(SolutionDir)ThirdParty\portaudio\include;$(SolutionDir)ThirdParty\llama-cpp\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -133,14 +133,18 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AudioRecognizer.cpp" />
     <ClCompile Include="LiveTranslator.cpp" />
     <ClCompile Include="Microphone.cpp" />
     <ClCompile Include="NllbTranslator.cpp" />
+    <ClCompile Include="VadProcessor.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AudioRecognizer.h" />
     <ClInclude Include="Microphone.h" />
     <ClInclude Include="sherpa-display.h" />
     <ClInclude Include="NllbTranslator.h" />
+    <ClInclude Include="VadProcessor.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

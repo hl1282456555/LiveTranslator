@@ -4,29 +4,26 @@
 
 #ifndef SHERPA_ONNX_CSRC_MICROPHONE_H_
 #define SHERPA_ONNX_CSRC_MICROPHONE_H_
-#include <cstdint>
+
+#include <string>
 
 #include "portaudio.h"  // NOLINT
-namespace sherpa_onnx {
 
-    class Microphone {
-    public:
-        Microphone();
-        ~Microphone();
+class FMicrophone {
+public:
+    FMicrophone();
+    ~FMicrophone();
 
-        int32_t GetDeviceCount() const;
-        int32_t GetDefaultInputDevice() const;
-        void PrintDevices(int32_t sel) const;
+    int GetDeviceCount() const;
+    int GetDefaultInputDevice() const;
+    void PrintDevices() const;
 
-        bool OpenDevice(int32_t index, int32_t sample_rate, int32_t channel,
-            PaStreamCallback cb, void* userdata);
+    bool OpenDevice(int index, int sample_rate, int channel, PaStreamCallback cb, void* userdata);
 
-        void CloseDevice();
+    void CloseDevice();
 
-    private:
-        PaStream* stream = nullptr;
-    };
-
-}  // namespace sherpa_onnx
+private:
+    PaStream* stream = nullptr;
+};
 
 #endif  // SHERPA_ONNX_CSRC_MICROPHONE_H_
