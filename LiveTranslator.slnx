@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LiveTranslator/LiveTranslator.vcxproj" Id="5400e12a-8351-4b1c-a9d9-cb2e27ef96c9" />
+</Solution>

@@ -1,0 +1,13 @@
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+includedir=${prefix}/../include
+libdir=${prefix}/lib
+
+Name: ggml
+Description: The GGML Tensor Library for Machine Learning
+Version: 0.9.4
+Cflags: "-I${includedir}"  -DGGML_USE_CPU -DGGML_SHARED -DGGML_BACKEND_SHARED
+Libs: "-L${libdir}" -lggml -lggml-cpu -lggml-base
+Libs.private: 
+Requires.private: 
+
